@@ -29,6 +29,8 @@ class MegatronBasicFeature(AbstractFeature):
 
     def register_patches(self, patch_manager, args):
         
+        import hcu_megatron.bridge.models  # noqa: F401
+
         # load model from a local path if LOCAL_HF_PATH is set
         from hcu_megatron.bridge.models.conversion.auto_bridge import from_hf_pretrained_wrapper
         
@@ -41,3 +43,16 @@ class MegatronBasicFeature(AbstractFeature):
                                     classmethod,
                                     apply_wrapper=True)
 
+        # Enable GLM standard Chat Template SFT (assistant loss mask + trailing EOS)
+        # and register the `local-chat-jsonl` dataset preset.
+        from hcu_megatron.bridge.data.glm_chat import (
+            register_local_chat_jsonl_preset,
+            tokenize_chat_example_wrapper,
+        )
+
+        patch_manager.register_patch(
+            "megatron.bridge.data.conversation_processing.tokenize_chat_example",
+            tokenize_chat_example_wrapper,
+            apply_wrapper=True,
+        )
+        register_local_chat_jsonl_preset()
