@@ -213,6 +213,10 @@ def glm47_flash_pretrain_16gpu_bw1000_bf16_config() -> ConfigContainer:
     cfg.model.pipeline_model_parallel_size = 2
     cfg.model.pipeline_model_parallel_layout = "Et*24|t*23mL"
     cfg.model.expert_model_parallel_size = 8
+    cfg.model.recompute_granularity = "selective"
+    cfg.model.recompute_modules = ["moe_act"]
+    cfg.model.recompute_method = None
+    cfg.model.recompute_num_layers = None
     cfg.train.global_batch_size = 64
     return cfg
 
@@ -223,6 +227,10 @@ def glm47_flash_sft_16gpu_bw1000_bf16_config() -> ConfigContainer:
     cfg.model.pipeline_model_parallel_size = 2
     cfg.model.pipeline_model_parallel_layout = "Et*24|t*23L"
     cfg.model.expert_model_parallel_size = 8
+    cfg.model.recompute_granularity = "selective"
+    cfg.model.recompute_modules = ["moe_act"]
+    cfg.model.recompute_method = None
+    cfg.model.recompute_num_layers = None
     cfg.train.global_batch_size = 64
     return cfg
 

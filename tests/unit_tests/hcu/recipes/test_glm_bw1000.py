@@ -92,7 +92,7 @@ def test_glm4_9b_and_32b_recipes_topology(monkeypatch):
 
     cfg_32b_16 = glm4_mod.glm4_32b_pretrain_16gpu_bw1000_bf16_config()
     assert cfg_32b_16.model.pipeline_model_parallel_size == 8
-    assert cfg_32b_16.model.pipeline_model_parallel_layout == "Et*7|t*8|t*8|t*8|t*8|t*8|t*7|t*7L"
+    assert cfg_32b_16.model.pipeline_model_parallel_layout == "Et*6|t*8|t*8|t*8|t*8|t*8|t*8|t*7L"
 
 
 def test_glm47_flash_recipes_topology(monkeypatch):

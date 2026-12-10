@@ -304,7 +304,10 @@ def glm4_32b_pretrain_16gpu_bw1000_bf16_config() -> ConfigContainer:
     """GLM-4-32B-0414 pretraining on 16 BW1000 GPUs (TP=2, PP=8, DP=1)."""
     cfg = glm4_32b_pretrain_8gpu_bw1000_bf16_config()
     cfg.model.pipeline_model_parallel_size = 8
-    cfg.model.pipeline_model_parallel_layout = "Et*7|t*8|t*8|t*8|t*8|t*8|t*7|t*7L"
+    cfg.model.pipeline_model_parallel_layout = "Et*6|t*8|t*8|t*8|t*8|t*8|t*8|t*7L"
+    cfg.model.recompute_granularity = "selective"
+    cfg.model.recompute_method = None
+    cfg.model.recompute_num_layers = None
     cfg.train.global_batch_size = 32
     return cfg
 
@@ -313,7 +316,10 @@ def glm4_32b_sft_16gpu_bw1000_bf16_config() -> ConfigContainer:
     """GLM-4-32B-0414 full SFT on 16 BW1000 GPUs (TP=2, PP=8, DP=1)."""
     cfg = glm4_32b_sft_8gpu_bw1000_bf16_config()
     cfg.model.pipeline_model_parallel_size = 8
-    cfg.model.pipeline_model_parallel_layout = "Et*7|t*8|t*8|t*8|t*8|t*8|t*7|t*7L"
+    cfg.model.pipeline_model_parallel_layout = "Et*6|t*8|t*8|t*8|t*8|t*8|t*8|t*7L"
+    cfg.model.recompute_granularity = "selective"
+    cfg.model.recompute_method = None
+    cfg.model.recompute_num_layers = None
     cfg.train.global_batch_size = 32
     return cfg
 
