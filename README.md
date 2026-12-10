@@ -41,6 +41,8 @@ Third-Party components and their source attribution are documented in [THIRD_PAR
 |DeepSeek              | DeepSeek-V4-Flash-0731| ✓          | ✓     |✓     |[pretrain](docs/models/deepseek/deepseek-v4-flash.md)/[sft](docs/models/deepseek/deepseek-v4-flash.md)/[peft](docs/models/deepseek/deepseek-v4-flash.md)|
 |Gemma3                | Gemma3                | ✓          |       |      |[pretrain](docs/models/gemma/gemma3.md)|
 |Gemma4                | Gemma4                | ✓          |       |      |[pretrain](docs/models/gemma/gemma4.md)|
+|GLM                   | GLM-4-9B-0414 / GLM-4-32B-0414 | ✓          | ✓     |      |[pretrain](docs/models/glm/glm4.md)/[sft](docs/models/glm/glm4.md)|
+|GLM                   | GLM-4.7-Flash         | ✓          | ✓     |      |[pretrain](docs/models/glm/glm47-flash.md)/[sft](docs/models/glm/glm47-flash.md)|
 |GLM                   | GLM-5.2               | ✓          | ✓     |      |[pretrain](docs/models/glm/glm5-2.md)/[sft](docs/models/glm/glm5-2.md)|
 |GLM                   | GLM-5.3               | ✓          |       |      |[pretrain](docs/models/glm/glm5-3.md)|
 |MiniMax               | MiniMax-M3            | ✓          |       |      |[pretrain](docs/models/minimax/minimax-m3.md)|
