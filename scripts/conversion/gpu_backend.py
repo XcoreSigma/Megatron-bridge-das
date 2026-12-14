@@ -85,17 +85,33 @@ def _prepare_distributed_output(path: str, *, overwrite: bool, source_paths: Ite
 
 
 def _maybe_generate_pipeline_layout(bridge: AutoBridge, model_provider: GPTModelProvider, pp: int) -> bool:
-    """Generate a bridge-specific pipeline layout when the model requires one."""
-    if pp <= 1 or not hasattr(bridge._model_bridge, "generate_pipeline_layout"):
+    """Generate a pipeline layout when the model bridge provides one or num_layers % pp != 0."""
+    if pp <= 1:
         return False
     hf_config = bridge.hf_pretrained.config
     num_layers = hf_config.num_hidden_layers
     mtp_layers = getattr(hf_config, "num_nextn_predict_layers", 0) or 0
-    model_provider.pipeline_model_parallel_layout = bridge._model_bridge.generate_pipeline_layout(
-        num_layers, pp, mtp_layers
-    )
-    print_rank_0(f"Auto-generated pipeline layout for PP={pp} ({num_layers} layers, {mtp_layers} MTP)")
-    return True
+    if hasattr(bridge._model_bridge, "generate_pipeline_layout"):
+        model_provider.pipeline_model_parallel_layout = bridge._model_bridge.generate_pipeline_layout(
+            num_layers, pp, mtp_layers
+        )
+        print_rank_0(f"Auto-generated pipeline layout for PP={pp} ({num_layers} layers, {mtp_layers} MTP)")
+        return True
+    if num_layers % pp != 0:
+        base, rem = divmod(num_layers, pp)
+        stages = []
+        for idx in range(pp):
+            count = base + (1 if idx < rem else 0)
+            stage = ["embedding"] if idx == 0 else []
+            stage.extend(["decoder"] * count)
+            if idx == pp - 1:
+                stage.extend(["mtp"] * mtp_layers)
+                stage.append("loss")
+            stages.append(stage)
+        model_provider.pipeline_model_parallel_layout = stages
+        print_rank_0(f"Auto-generated uneven pipeline layout for PP={pp} ({num_layers} layers, {mtp_layers} MTP)")
+        return True
+    return False
 
 
 def _rebalance_pipeline_layout(saved_layout: list[list[str]], pp: int) -> list[list[str]]:
@@ -361,6 +377,8 @@ def export_checkpoint(
         trust_remote_code=trusted,
     )
     bridge.hf_pretrained.config = checkpoint_config_bridge.hf_pretrained
+    if getattr(bridge.hf_pretrained.config, "num_nextn_predict_layers", 0) is None:
+        bridge.hf_pretrained.config.num_nextn_predict_layers = 0
     model_provider = bridge.to_megatron_provider(load_weights=False)
     _configure_model_provider(
         model_provider,

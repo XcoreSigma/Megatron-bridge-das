@@ -1,5 +1,5 @@
-CURRENT_DIR="$( cd "$( dirname "$0" )" && pwd )"
-MEGATRON_PATH=$( dirname $( dirname ${CURRENT_DIR}))
+CURRENT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+MEGATRON_PATH=$( dirname "${CURRENT_DIR}" )
 
 # register model on rocm platform
 cp ${MEGATRON_PATH}/hcu_megatron_bridge/src/hcu_megatron/bridge/recipes/__init__.py ${MEGATRON_PATH}/3rdparty/Megatron-Bridge/src/megatron/bridge/recipes
@@ -13,7 +13,7 @@ export GLOG_minloglevel=3
 export CUDA_DEVICE_MAX_CONNECTIONS=1
 export HSA_FORCE_FINE_GRAIN_PCIE=1
 export OMP_NUM_THREADS=1
-export PYTHONPATH=${MEGATRON_PATH}/hcu_megatron_bridge/src:${MEGATRON_PATH}/3rdparty/Megatron-Bridge/src:${MEGATRON_PATH}/3rdparty/Megatron-Bridge/3rdparty/Megatron-LM:${PYTHONPATH}
+export PYTHONPATH=${MEGATRON_PATH}:${MEGATRON_PATH}/hcu_megatron_bridge/src:${MEGATRON_PATH}/3rdparty/Megatron-Bridge/src:${MEGATRON_PATH}/3rdparty/Megatron-Bridge/3rdparty/Megatron-LM:${PYTHONPATH}
 export TRITON_HOME=/tmp
 export ROCSHMEM_IB_GID_INDEX=3
 export NCCL_SOCKET_IFNAME=eth0

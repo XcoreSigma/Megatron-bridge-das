@@ -11,3 +11,23 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+from megatron.bridge.utils.instantiate_utils import register_allowed_target_prefix
+
+from hcu_megatron.bridge.models.glm import (
+    FusedGatedMLPMapping,
+    GLM4Bridge,
+    GLM4ModelProvider,
+    glm4_layer_spec,
+)
+
+# Allow checkpoint run_config deserialization of HCU provider classes
+register_allowed_target_prefix("hcu_megatron.")
+
+
+__all__ = [
+    "FusedGatedMLPMapping",
+    "GLM4Bridge",
+    "GLM4ModelProvider",
+    "glm4_layer_spec",
+]

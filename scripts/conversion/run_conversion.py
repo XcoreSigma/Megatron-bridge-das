@@ -27,6 +27,11 @@ _ORIGINAL_CONVERSION_DIR = _LOCAL_DIR.parents[1] / "3rdparty" / "Megatron-Bridge
 if _ORIGINAL_CONVERSION_DIR.is_dir() and str(_ORIGINAL_CONVERSION_DIR) not in sys.path:
     sys.path.append(str(_ORIGINAL_CONVERSION_DIR))
 
+try:
+    import hcu_megatron.bridge.models  # noqa: F401
+except ImportError:
+    pass
+
 import cpu_backend
 import gpu_backend
 from arguments import build_parser
